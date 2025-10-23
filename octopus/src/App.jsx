@@ -1,72 +1,48 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import "./App.css";
-
+import { useState,useEffect } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+import Display from './components/Display.jsx'
 function App() {
-  const [head, setHead] = useState("");
-  const [tail, setTail] = useState("");
+  const [selection,setSelection] = useState('')
   const [mat,setMat]=useState([])
-  const [data,setData]=useState([])
-  function handleSubmit(e) {
-    e.preventDefault();
-    console.log('submitted');
-    
-    console.log(head,'is head')
-    console.log(tail,'is tail')
-    let value=head==='head'?head:tail
-    if(data[data.length-1]===value){
-    setData(prev=>[...prev,value])
-    console.log(data,'data only')
-    }else{
-      // setData(prev=>[...[],value])
-      console.log(data,'is data')
-      setMat(prev=>data.length===0?prev:[...prev,data])
-      setData(prev=>[...[],value])
-    console.log(data,'and',mat)
-    }
-  }
-  function handleHead(value) {
-    console.log('invoke head');
-    
-    setTail("");
-    setHead(value);
+  const matrix=[[1,2,3],[4,3,2]]
+  useEffect(()=>{
+    console.log('updated mat',mat)
+  },[mat])
+function handleSubmit(e){
+e.preventDefault()
 
-  }
-  function handleTail(value) {
-     console.log('invoke tail')
-    setHead("");
-    setTail(value);
-
-   
-  }
+ setMat(prevMat=>{
+   if(prevMat.length && prevMat[prevMat.length-1][0]===selection){
+    const updated=prevMat.map((el,i)=>{
+     return i===prevMat.length-1 ? [...el,selection] : el
+    })
+    return updated
+   }else{
+    return [...prevMat,[selection]]
+   }
+ })
+ console.log(mat)
+}
+function handleSelect(e){
+setSelection(e.target.value)
+}
   return (
-    <div
-      style={{
-        backgroundColor: "blue",
-        minHeight: "100vh",
-        minWidth: "100vw",
-        display: "flex",
-        justifyContent: "center",
-      }}
-    >
-      <form onSubmit={(e) => handleSubmit(e)} style={{ marginTop: "10px" }}>
-        <select
-          name="pets"
-          onChange={(e) =>
-            e.target.value === "head" ? handleHead("head") : handleTail("tail")
-          }
-          id="coin-select"
-          style={{ marginRight: "10px" }}
-        >
-          <option value="">--Please choose an option--</option>
-          <option value="head">Head</option>
-          <option value="tail">Tail</option>
-        </select>
-        <button>Submit</button>
-      </form>
+    <div className='bg-cyan-700 min-h-screen flex-col justify-start' >
+    <form onSubmit={handleSubmit} className="flex justify-center space-x-4 mt-3">
+      <select onChange={(e)=>handleSelect(e)} className='border w-32 text-black'> 
+        <optgroup>
+        <option value=''>select one side</option>
+        <option value='head'>head</option>
+        <option value='tail'>tail</option>
+        </optgroup>
+      </select>
+      <input className="border px-3" type='submit'/>
+    </form>
+     <div className='flex space-x-4'>{mat.map((el,i)=><Display key={i} el={el}/>)}</div>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App

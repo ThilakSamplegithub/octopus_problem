@@ -1,9 +1,8 @@
-import React from 'react'
 
-const Display = ({head,tail}) => {
-  return (
-    <div>{head}</div>
-  )
+import RenderItems from './RenderItems.jsx'
+export default function Display({el}){
+   console.log(el,'is element')
+   return <div >
+     {el.map((e,i)=><RenderItems key={i} element={e} />)}
+   </div>
 }
-
-export default Display
